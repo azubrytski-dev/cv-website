@@ -13,7 +13,7 @@
             company: "Tipalti",
             role: "Senior Software Engineer",
             startDate: "August 2024",
-            endDate: "18 November 2026",
+            endDate: "November 2026",
             description: "Fintech and AI product development in a 10-person team.",
             techStack: ".NET, React, AWS (Amazon Bedrock), Azure Pipelines, RabbitMQ, MongoDB, PostgreSQL, Snowflake, SQL Server",
             responsibilities: [

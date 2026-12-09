@@ -2,7 +2,7 @@ export type ThemeMode = 'dark' | 'light';
 
 export const tokens = {
   font: {
-    primary: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    primary: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     mono: 'Consolas, "Courier New", monospace',
   },
   radius: { card: '10px', button: '10px', pill: '999px' },

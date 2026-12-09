@@ -5,10 +5,26 @@ import '../styles/global.scss';
 import '../styles/Navbar.scss';
 import '../styles/Layout.scss';
 import Providers from './providers';
+import { siteUrl, siteTitle, siteDescription } from '../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Andrei Zubrytski | CV',
-  description: 'Portfolio and CV website for Andrei Zubrytski',
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: 'profile',
+    siteName: 'Andrei Zubrytski',
+    locale: 'en_US',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: siteTitle }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/opengraph-image'],
+  },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.ico',

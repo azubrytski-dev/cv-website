@@ -20,7 +20,7 @@ it('shows only CV navigation and content', () => {
   render(<App />);
 
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
-  expect(within(navigation).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual(['/', '#overview', '#experience', '#skills', '#education']);
+  expect(within(navigation).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual(['/', '/#overview', '/#experience', '/#skills', '/#education']);
   expect(within(navigation).getByRole('link', { name: 'Andrei Zubrytski' })).toHaveAttribute('href', '/');
   expect(within(screen.getByRole('main')).getByText('CV content')).toBeInTheDocument();
 });

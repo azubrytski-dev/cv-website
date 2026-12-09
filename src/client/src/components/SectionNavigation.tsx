@@ -13,9 +13,11 @@ export function SectionLinks({ activeSection, onNavigate }: SectionNavigationPro
   return <>{pageSections.map(section => (
     <a
       key={section.id}
-      href={`#${section.id}`}
+      href={`/#${section.id}`}
       aria-current={activeSection === section.id ? 'location' : undefined}
-      onClick={event => onNavigate(event, section.id)}
+      onClick={event => {
+        if (document.getElementById(section.id)) onNavigate(event, section.id);
+      }}
     >
       {section.label}
     </a>

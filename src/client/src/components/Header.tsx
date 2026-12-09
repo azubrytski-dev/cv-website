@@ -59,7 +59,7 @@ export default function Header() {
           <LocationOnOutlinedIcon sx={{ fontSize: '1rem' }} /> {contact.location}
         </Typography>
         <Box sx={{ display: 'flex', gap: 'var(--cv-control-gap)', flexWrap: 'wrap', mt: 3 }}>
-          <Button component="a" href="/api/cv" download="andrei-zubrytski-cv.pdf" variant="contained" startIcon={<DownloadOutlinedIcon />}>
+          <Button component="a" href="/andrei-zubrytski-cv.pdf" download="andrei-zubrytski-cv.pdf" variant="contained" startIcon={<DownloadOutlinedIcon />}>
             Download CV
           </Button>
           <Button component="a" href={`mailto:${contact.email}`} variant="outlined" startIcon={<MailOutlineIcon />}>
