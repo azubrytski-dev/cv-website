@@ -6,6 +6,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import type { Experience as ExperienceModel } from '../models/Experience';
 import { getExperienceInformation } from '../services/portfolio.service';
+import { experiencePath } from '../lib/site';
 import { calculateDuration } from '../utils/string.utils';
 
 const experiences = getExperienceInformation();
@@ -51,10 +52,16 @@ export default function Experience() {
                 <Box component="span" sx={{ fontWeight: 600, color: 'text.primary' }}>Technologies: </Box>{experience.techStack}
               </Typography>
               <Button
+                component="a"
+                href={experiencePath(experience)}
                 aria-label={`View role details: ${experience.company}, ${experience.role}`}
                 aria-haspopup="dialog"
                 disableRipple
-                onClick={() => handleOpen(experience)}
+                onClick={(event) => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  handleOpen(experience);
+                }}
                 endIcon={<ArrowForwardIcon />}
                 sx={{
                   mt: 1, ml: '-10px', p: '8px 10px', minWidth: 0, gap: '8px',

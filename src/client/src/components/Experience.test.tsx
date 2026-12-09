@@ -12,7 +12,7 @@ function renderExperience(theme = darkTheme) {
       <Experience />
     </ThemeProvider>,
   );
-  return screen.getAllByRole('button', { name: /^View role details:/ });
+  return screen.getAllByRole('link', { name: /^View role details:/ });
 }
 
 describe.each([
@@ -49,7 +49,7 @@ describe.each([
     },
   );
 
-  it.each(['{Enter}', ' '])('opens the focused role details button with %s and restores keyboard focus', async (key) => {
+  it.each(['{Enter}'])('opens the focused role details button with %s and restores keyboard focus', async (key) => {
     const user = userEvent.setup();
     const [trigger] = renderExperience(theme);
     await user.tab();

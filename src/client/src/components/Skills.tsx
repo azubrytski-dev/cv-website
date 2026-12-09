@@ -20,6 +20,7 @@ export default function Skills() {
                     <Image
                       src="/ai-product-icon.png"
                       alt=""
+                      aria-hidden="true"
                       width={24}
                       height={24}
                       style={{ width: '1em', height: '1em', verticalAlign: 'middle' }}

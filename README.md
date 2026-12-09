@@ -32,7 +32,7 @@ The install flags are required because ESLint, TypeScript, Sass, and the shared 
 
 ## CV layout
 
-The page presents an open introduction, a role timeline with inline contributions and explicit details buttons, compact skill groups, education rows, and a fixed, single-line contact footer. A desktop section rail (1200px and wider) tracks headings at 25% of the usable viewport with IntersectionObserver and frame-throttled geometry checks; smaller screens retain compact section links in the fixed header. Shared layout tokens reserve space for the header, footer, and rail, including mobile safe areas. Existing career and education records remain the content source.
+The page presents an open introduction, a role timeline with inline contributions and crawlable role links that open dialogs, with static detail pages available without JavaScript, compact skill groups, education rows, and a fixed, single-line contact footer. A desktop section rail (1200px and wider) tracks headings at 25% of the usable viewport with IntersectionObserver and frame-throttled geometry checks; smaller screens retain compact section links in the fixed header. Shared layout tokens reserve space for the header, footer, and rail, including mobile safe areas. Existing career and education records remain the content source.
 
 ## Shared styling
 
@@ -50,8 +50,10 @@ Portfolio data remains local to the CV app. Generated build output is ignored an
 
 `src/client/src/data/cv.ts` is the presentation-independent CV source shared by the introduction, skill groups, experience dialogs and PDF. Experience and education records live in their existing model files and are composed into this source; contact details are defined in the shared data module.
 
-`/api/cv` generates a text-based A4 PDF using PDFKit, with embedded, openly licensed Lato fonts in `src/client/public/fonts`. It uses a fixed print palette, independent of the website theme and viewport. The current content occupies two pages; recent positions retain three bullets and older positions use two. Roles stay together, and section headings remain with their opening content. The download filename remains `andrei-zubrytski-cv.pdf`.
+`/andrei-zubrytski-cv.pdf` (also available through `/api/cv`) generates a text-based A4 PDF using PDFKit, with embedded, openly licensed Lato fonts in `src/client/public/fonts`. The PDF is generated at build time and served with one-hour revalidation. It uses a fixed print palette, independent of the website theme and viewport. The current content occupies two pages; recent positions retain three bullets and older positions use two. Roles stay together, and section headings remain with their opening content. The download filename remains `andrei-zubrytski-cv.pdf`.
 
 The hero uses the separate transparent waist-up asset in `src/client/src/shared/img/hero-portrait.webp`, generated from the selected photo reference. The source head crop remains available separately.
 
 Scrollspy never writes a hash during passive scrolling. Hash-free visits reset to Overview at the top, while intentional section deep links remain supported. Manual candidates stabilize for 120ms, and clicked destinations stay highlighted during smooth scrolling until completion or user interruption.
+
+SEO metadata includes canonical URLs, Open Graph/Twitter previews, a generated 1200×630 image, ProfilePage/Person JSON-LD, and a sitemap covering the home and role pages. The production origin is configured in `src/client/src/lib/site.ts`. Configure `www.azubrytski.dev` in DNS and Vercel with a redirect to the apex domain; application code cannot fix missing DNS.
